@@ -453,3 +453,19 @@ describe('side effects', function () {
     assert.ok(!/_promptLength/.test(readline.Interface.prototype.setPrompt.toString()));
   });
 });
+
+describe('property names that exist on Object.prototype', function () {
+  it('does not write to Object.prototype', function () {
+    var before = Object.getOwnPropertyNames(Object.prototype);
+    helpers.answer(['x\n']);
+    return new Promise(function (resolve) {
+      prompt.get(['__proto__'], resolve);
+    }).then(function () {
+      var added = Object.getOwnPropertyNames(Object.prototype).filter(function (key) {
+        return before.indexOf(key) === -1;
+      });
+      added.forEach(function (key) { delete Object.prototype[key]; });
+      assert.deepEqual(added, []);
+    });
+  });
+});
