@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/unabandoned/prompt/compare/prompt-v1.4.0...prompt-v1.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* do not write to Object.prototype for a property named __proto__ ([#20](https://github.com/unabandoned/prompt/issues/20)) ([c95e926](https://github.com/unabandoned/prompt/commit/c95e926d5603ded3fc2fa525ab6bf0bf97969020))
+
 ## [1.4.0](https://github.com/unabandoned/prompt/compare/prompt-v1.3.0...prompt-v1.4.0) (2026-10-08)
 
 
